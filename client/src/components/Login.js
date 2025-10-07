@@ -1,107 +1,69 @@
-
-import React, { useState, useContext } from 'react';
-import axios from 'axios';
-import { AuthContext } from '../context/AuthContext';
-import { useNavigate, Link } from 'react-router-dom';
+import React, { useState, useContext } from "react";
+import axios from "axios";
+import { AuthContext } from "../context/AuthContext";
+import { useNavigate, Link } from "react-router-dom";
+import "./Login.css"; 
 
 function Login() {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
   const { login } = useContext(AuthContext);
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError('');
+    setError("");
 
     try {
-      const res = await axios.post('http://localhost:5000/api/auth/login', {
+      const res = await axios.post("http://localhost:5000/api/auth/login", {
         email,
-        password
+        password,
       });
 
       if (res.data.user) {
         login(res.data.user);
-        navigate('/dashboard');
+        navigate("/dashboard");
       } else {
-        setError('Invalid credentials');
+        setError("Invalid credentials");
       }
     } catch (err) {
-      setError(err.response?.data?.message || 'Login failed');
+      setError(err.response?.data?.message || "Login failed");
     }
   };
 
-  // Inline styles
-  const containerStyle = {
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center',
-    height: '100vh',
-    background: '#f5f5f5',
-    fontFamily: 'Arial, sans-serif'
-  };
-
-  const formStyle = {
-    background: '#fff',
-    padding: '30px',
-    borderRadius: '10px',
-    boxShadow: '0px 4px 15px rgba(0,0,0,0.2)',
-    width: '350px',
-    textAlign: 'center'
-  };
-
-  const inputStyle = {
-    width: '100%',
-    padding: '10px',
-    margin: '10px 0',
-    borderRadius: '5px',
-    border: '1px solid #ccc',
-    fontSize: '16px'
-  };
-
-  const buttonStyle = {
-    width: '100%',
-    padding: '10px',
-    margin: '15px 0',
-    borderRadius: '5px',
-    border: 'none',
-    background: '#4caf50',
-    color: '#fff',
-    fontSize: '16px',
-    cursor: 'pointer'
-  };
-
-  const linkStyle = {
-    color: '#4caf50',
-    textDecoration: 'none',
-    fontWeight: 'bold'
-  };
-
   return (
-    <div style={containerStyle}>
-      <form style={formStyle} onSubmit={handleSubmit}>
-        <h2 style={{ marginBottom: '20px' }}>Login</h2>
-        {error && <p style={{ color: 'red', marginBottom: '10px' }}>{error}</p>}
+    <div className="login-container">
+      <form onSubmit={handleSubmit} className="login-form">
+      
+    <div class="text-[150px]">🔒</div>
+
+        <h2>Welcome Back 👋</h2>
+        {error && <p className="error">{error}</p>}
+
         <input
-          style={inputStyle}
           type="email"
-          placeholder="Email"
+          placeholder="Enter your Email"
           value={email}
-          onChange={e => setEmail(e.target.value)}
+          onChange={(e) => setEmail(e.target.value)}
           required
         />
+
         <input
-          style={inputStyle}
           type="password"
-          placeholder="Password"
+          placeholder="Enter your Password"
           value={password}
-          onChange={e => setPassword(e.target.value)}
+          onChange={(e) => setPassword(e.target.value)}
           required
         />
-        <button style={buttonStyle} type="submit">Login</button>
+
+        <button type="submit">Login</button>
+
         <p>
-          Don't have an account? <Link style={linkStyle} to="/signup">Signup</Link>
+          Don’t have an account?{" "}
+          <Link to="/signup">
+            Signup
+          </Link>
         </p>
       </form>
     </div>
